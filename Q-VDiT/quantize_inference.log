@@ -1,0 +1,31 @@
+   )
+    (final_layer): T2IFinalLayer(
+      (norm_final): LayerNorm((1152,), eps=1e-06, elementwise_affine=False)
+      (linear): QuantLayer(
+        in_features=1152, out_features=32, bias=True
+        (org_module): Linear(in_features=1152, out_features=32, bias=True)
+        (loraA): Linear(in_features=1152, out_features=32, bias=False)
+        (loraB): Linear(in_features=32, out_features=32, bias=False)
+        (loraA_out): Linear(in_features=1152, out_features=1, bias=False)
+        (loraB_out): Linear(in_features=1, out_features=32, bias=False)
+        (weight_quantizer): WeightQuantizer(bit=8, scale_method=grid_search_lp, symmetric=False, per_group=channel, round_mode=nearest_ste)
+        (act_quantizer): DynamicActQuantizer(bit=8, scale_method=min_max, symmetric=False, per_group=token, round_mode=nearest_ste)
+        (activation_function): StraightThrough()
+      )
+    )
+  )
+)
+12/28/2025 07:53:34 - INFO - __main__ -   Set the following layers as FP: ['x_embedder', 't_block', 't_embedder', 'y_embedder', 'final_layer']
+Loading quantized model checkpoint
+1
+100%|███████████████████████████████████████████████████████████████████████████████████| 100/100 [04:12<00:00,  2.52s/it]
+Prompt: A soaring drone footage captures the majestic beauty of a coastal cliff, its red and yellow stratified rock faces rich in color and against the vibrant turquoise of the sea. Seabirds can be seen taking flight around the cliff's precipices. As the drone slowly moves from different angles, the changing sunlight casts shifting shadows that highlight the rugged textures of the cliff and the surrounding calm sea. The water gently laps at the rock base and the greenery that clings to the top of the cliff, and the scene gives a sense of peaceful isolation at the fringes of the ocean. The video captures the essence of pristine natural beauty untouched by human structures.
+Saved to ./logs_100steps/w8a8_ours/generated_videos_opensora/sample_0.mp4
+100%|███████████████████████████████████████████████████████████████████████████████████| 100/100 [04:09<00:00,  2.50s/it]
+Prompt: The video captures the majestic beauty of a waterfall cascading down a cliff into a serene lake. The waterfall, with its powerful flow, is the central focus of the video. The surrounding landscape is lush and green, with trees and foliage adding to the natural beauty of the scene. The camera angle provides a bird's eye view of the waterfall, allowing viewers to appreciate the full height and grandeur of the waterfall. The video is a stunning representation of nature's power and beauty.
+Saved to ./logs_100steps/w8a8_ours/generated_videos_opensora/sample_1.mp4
+ 22%|██████████████████▍                                                                 | 22/100 [00:55<03:17,  2.54s/it]
+[calib] 0:bash*                                                                             "38bdf87fa42b" 08:02 28-Dec-25
+
+1:16 for fp16 inference
+1:34 for fp32 inference

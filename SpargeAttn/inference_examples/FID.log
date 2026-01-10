@@ -1,0 +1,24 @@
+Processing method:cdfthreshd-0_1
+Processing cdfthreshd-0_1: 100%|██████████████████████████████████████████████████████████| 12/12 [01:50<00:00,  9.20s/it]
+[FID] cdfthreshd-0_1 vs full: 200.5043
+Processing method:cdfthreshd-0_4
+Processing cdfthreshd-0_4: 100%|██████████████████████████████████████████████████████████| 12/12 [01:43<00:00,  8.64s/it]
+[FID] cdfthreshd-0_4 vs full: 123.2137
+Processing method:cdfthreshd-0_7
+Processing cdfthreshd-0_7: 100%|██████████████████████████████████████████████████████████| 12/12 [01:46<00:00,  8.86s/it]
+[FID] cdfthreshd-0_7 vs full: 84.0408
+Processing method:cdfthreshd-0_9
+Processing cdfthreshd-0_9: 100%|██████████████████████████████████████████████████████████| 12/12 [01:46<00:00,  8.84s/it]
+[FID] cdfthreshd-0_9 vs full: 46.4328
+Processing method:original
+Processing original: 100%|████████████████████████████████████████████████████████████████| 12/12 [00:42<00:00,  3.52s/it]
+Processing method:topk-0_2
+Processing topk-0_2: 100%|████████████████████████████████████████████████████████████████| 12/12 [01:46<00:00,  8.91s/it]
+[FID] topk-0_2 vs full: 133.2474
+Processing method:topk-0_5
+Processing topk-0_5: 100%|████████████████████████████████████████████████████████████████| 12/12 [01:44<00:00,  8.67s/it]
+[FID] topk-0_5 vs full: 77.4912
+Processing method:topk-0_8
+Processing topk-0_8: 100%|████████████████████████████████████████████████████████████████| 12/12 [01:44<00:00,  8.73s/it]
+[FID] topk-0_8 vs full: 49.9505
+✅ Evaluation finished.

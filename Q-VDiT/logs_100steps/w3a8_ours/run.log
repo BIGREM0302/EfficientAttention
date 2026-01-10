@@ -1,0 +1,694 @@
+12/27/2025 15:47:50 - INFO - __main__ -   Conducting Command: t2v/scripts/calib.py ./t2v/configs/quant/opensora/16x512x512.py --ckpt_path ./logs/split_ckpt/OpenSora-v1-HQ-16x512x512-split.pth --calib_config ./t2v/configs/quant/opensora/w3a8_ours.yaml --outdir ./logs_100steps/w3a8_ours --calib_data ./logs_100steps/calib_data/calib_data.pt --part_fp --time_mp_config_weight ./t2v/configs/quant/opensora/mixed_precision/weight_3_mp.yaml --time_mp_config_act ./t2v/configs/quant/opensora/mixed_precision/act_8_mp.yaml --precompute_text_embeds /workspace/EfficientAttention/ViDiT-Q/t2v/utils_files/text_embeds.pth
+12/27/2025 15:48:52 - INFO - qdiff.models.quant_model -   
+ --------------- refactoring quant layers --------------- 
+
+12/27/2025 15:49:26 - INFO - __main__ -   QuantModel(
+  (model): STDiT(
+    (x_embedder): PatchEmbed3D(
+      (proj): Conv3d(4, 1152, kernel_size=(1, 2, 2), stride=(1, 2, 2))
+    )
+    (t_embedder): TimestepEmbedder(
+      (mlp): Sequential(
+        (0): QuantLayer(
+          in_features=256, out_features=1152, bias=True
+          (org_module): Linear(in_features=256, out_features=1152, bias=True)
+          (loraA): Linear(in_features=256, out_features=32, bias=False)
+          (loraB): Linear(in_features=32, out_features=1152, bias=False)
+          (loraA_out): Linear(in_features=256, out_features=1, bias=False)
+          (loraB_out): Linear(in_features=1, out_features=1152, bias=False)
+          (weight_quantizer): WeightQuantizer(bit=3, scale_method=grid_search_lp, symmetric=False, per_group=channel, round_mode=nearest_ste)
+          (act_quantizer): DynamicActQuantizer(bit=8, scale_method=min_max, symmetric=False, per_group=token, round_mode=nearest_ste)
+          (activation_function): StraightThrough()
+        )
+        (1): SiLU()
+        (2): QuantLayer(
+          in_features=1152, out_features=1152, bias=True
+          (org_module): Linear(in_features=1152, out_features=1152, bias=True)
+          (loraA): Linear(in_features=1152, out_features=32, bias=False)
+          (loraB): Linear(in_features=32, out_features=1152, bias=False)
+          (loraA_out): Linear(in_features=1152, out_features=1, bias=False)
+          (loraB_out): Linear(in_features=1, out_features=1152, bias=False)
+          (weight_quantizer): WeightQuantizer(bit=3, scale_method=grid_search_lp, symmetric=False, per_group=channel, round_mode=nearest_ste)
+          (act_quantizer): DynamicActQuantizer(bit=8, scale_method=min_max, symmetric=False, per_group=token, round_mode=nearest_ste)
+          (activation_function): StraightThrough()
+        )
+      )
+    )
+    (t_block): Sequential(
+      (0): SiLU()
+      (1): QuantLayer(
+        in_features=1152, out_features=6912, bias=True
+        (org_module): Linear(in_features=1152, out_features=6912, bias=True)
+        (loraA): Linear(in_features=1152, out_features=32, bias=False)
+        (loraB): Linear(in_features=32, out_features=6912, bias=False)
+        (loraA_out): Linear(in_features=1152, out_features=1, bias=False)
+        (loraB_out): Linear(in_features=1, out_features=6912, bias=False)
+        (weight_quantizer): WeightQuantizer(bit=3, scale_method=grid_search_lp, symmetric=False, per_group=channel, round_mode=nearest_ste)
+        (act_quantizer): DynamicActQuantizer(bit=8, scale_method=min_max, symmetric=False, per_group=token, round_mode=nearest_ste)
+        (activation_function): StraightThrough()
+      )
+    )
+    (y_embedder): CaptionEmbedder(
+      (y_proj): Mlp(
+        (fc1): QuantLayer(
+          in_features=4096, out_features=1152, bias=True
+          (org_module): Linear(in_features=4096, out_features=1152, bias=True)
+          (loraA): Linear(in_features=4096, out_features=32, bias=False)
+          (loraB): Linear(in_features=32, out_features=1152, bias=False)
+          (loraA_out): Linear(in_features=4096, out_features=1, bias=False)
+          (loraB_out): Linear(in_features=1, out_features=1152, bias=False)
+          (weight_quantizer): WeightQuantizer(bit=3, scale_method=grid_search_lp, symmetric=False, per_group=channel, round_mode=nearest_ste)
+          (act_quantizer): DynamicActQuantizer(bit=8, scale_method=min_max, symmetric=False, per_group=token, round_mode=nearest_ste)
+          (activation_function): StraightThrough()
+        )
+        (act): GELU(approximate='tanh')
+        (drop1): Dropout(p=0, inplace=False)
+        (norm): Identity()
+        (fc2): QuantLayer(
+          in_features=1152, out_features=1152, bias=True
+          (org_module): Linear(in_features=1152, out_features=1152, bias=True)
+          (loraA): Linear(in_features=1152, out_features=32, bias=False)
+          (loraB): Linear(in_features=32, out_features=1152, bias=False)
+          (loraA_out): Linear(in_features=1152, out_features=1, bias=False)
+          (loraB_out): Linear(in_features=1, out_features=1152, bias=False)
+          (weight_quantizer): WeightQuantizer(bit=3, scale_method=grid_search_lp, symmetric=False, per_group=channel, round_mode=nearest_ste)
+          (act_quantizer): DynamicActQuantizer(bit=8, scale_method=min_max, symmetric=False, per_group=token, round_mode=nearest_ste)
+          (activation_function): StraightThrough()
+        )
+        (drop2): Dropout(p=0, inplace=False)
+      )
+    )
+    (blocks): ModuleList(
+      (0-27): 28 x STDiTBlock(
+        (norm1): LayerNorm((1152,), eps=1e-06, elementwise_affine=False)
+        (attn): Attention(
+          (q): QuantSpatialAttnLinear(
+            in_features=1152, out_features=1152, bias=True
+            (org_module): Linear(in_features=1152, out_features=1152, bias=True)
+            (loraA): Linear(in_features=1152, out_features=32, bias=False)
+            (loraB): Linear(in_features=32, out_features=1152, bias=False)
+            (loraA_out): Linear(in_features=1152, out_features=1, bias=False)
+            (loraB_out): Linear(in_features=1, out_features=1152, bias=False)
+            (weight_quantizer): WeightQuantizer(bit=3, scale_method=grid_search_lp, symmetric=False, per_group=channel, round_mode=nearest_ste)
+            (act_quantizer): DynamicActQuantizer(bit=8, scale_method=min_max, symmetric=False, per_group=token, round_mode=nearest_ste)
+            (activation_function): StraightThrough()
+          )
+          (k): QuantSpatialAttnLinear(
+            in_features=1152, out_features=1152, bias=True
+            (org_module): Linear(in_features=1152, out_features=1152, bias=True)
+            (loraA): Linear(in_features=1152, out_features=32, bias=False)
+            (loraB): Linear(in_features=32, out_features=1152, bias=False)
+            (loraA_out): Linear(in_features=1152, out_features=1, bias=False)
+            (loraB_out): Linear(in_features=1, out_features=1152, bias=False)
+            (weight_quantizer): WeightQuantizer(bit=3, scale_method=grid_search_lp, symmetric=False, per_group=channel, round_mode=nearest_ste)
+            (act_quantizer): DynamicActQuantizer(bit=8, scale_method=min_max, symmetric=False, per_group=token, round_mode=nearest_ste)
+            (activation_function): StraightThrough()
+          )
+          (v): QuantSpatialAttnLinear(
+            in_features=1152, out_features=1152, bias=True
+            (org_module): Linear(in_features=1152, out_features=1152, bias=True)
+            (loraA): Linear(in_features=1152, out_features=32, bias=False)
+            (loraB): Linear(in_features=32, out_features=1152, bias=False)
+            (loraA_out): Linear(in_features=1152, out_features=1, bias=False)
+            (loraB_out): Linear(in_features=1, out_features=1152, bias=False)
+            (weight_quantizer): WeightQuantizer(bit=3, scale_method=grid_search_lp, symmetric=False, per_group=channel, round_mode=nearest_ste)
+            (act_quantizer): DynamicActQuantizer(bit=8, scale_method=min_max, symmetric=False, per_group=token, round_mode=nearest_ste)
+            (activation_function): StraightThrough()
+          )
+          (q_norm): Identity()
+          (k_norm): Identity()
+          (attn_drop): Dropout(p=0.0, inplace=False)
+          (proj): QuantSpatialAttnLinear(
+            in_features=1152, out_features=1152, bias=True
+            (org_module): Linear(in_features=1152, out_features=1152, bias=True)
+            (loraA): Linear(in_features=1152, out_features=32, bias=False)
+            (loraB): Linear(in_features=32, out_features=1152, bias=False)
+            (loraA_out): Linear(in_features=1152, out_features=1, bias=False)
+            (loraB_out): Linear(in_features=1, out_features=1152, bias=False)
+            (weight_quantizer): WeightQuantizer(bit=3, scale_method=grid_search_lp, symmetric=False, per_group=channel, round_mode=nearest_ste)
+            (act_quantizer): DynamicActQuantizer(bit=8, scale_method=min_max, symmetric=False, per_group=token, round_mode=nearest_ste)
+            (activation_function): StraightThrough()
+          )
+          (proj_drop): Dropout(p=0.0, inplace=False)
+        )
+        (cross_attn): MultiHeadCrossAttention(
+          (q_linear): QuantCrossAttnLinear(
+            in_features=1152, out_features=1152, bias=True
+            (org_module): Linear(in_features=1152, out_features=1152, bias=True)
+            (loraA): Linear(in_features=1152, out_features=32, bias=False)
+            (loraB): Linear(in_features=32, out_features=1152, bias=False)
+            (loraA_out): Linear(in_features=1152, out_features=1, bias=False)
+            (loraB_out): Linear(in_features=1, out_features=1152, bias=False)
+            (weight_quantizer): WeightQuantizer(bit=3, scale_method=grid_search_lp, symmetric=False, per_group=channel, round_mode=nearest_ste)
+            (act_quantizer): DynamicActQuantizer(bit=8, scale_method=min_max, symmetric=False, per_group=token, round_mode=nearest_ste)
+            (activation_function): StraightThrough()
+          )
+          (kv_linear): QuantCrossAttnLinear(
+            in_features=1152, out_features=2304, bias=True
+            (org_module): Linear(in_features=1152, out_features=2304, bias=True)
+            (loraA): Linear(in_features=1152, out_features=32, bias=False)
+            (loraB): Linear(in_features=32, out_features=2304, bias=False)
+            (loraA_out): Linear(in_features=1152, out_features=1, bias=False)
+            (loraB_out): Linear(in_features=1, out_features=2304, bias=False)
+            (weight_quantizer): WeightQuantizer(bit=3, scale_method=grid_search_lp, symmetric=False, per_group=channel, round_mode=nearest_ste)
+            (act_quantizer): DynamicActQuantizer(bit=8, scale_method=min_max, symmetric=False, per_group=token, round_mode=nearest_ste)
+            (activation_function): StraightThrough()
+          )
+          (attn_drop): Dropout(p=0.0, inplace=False)
+          (proj): QuantCrossAttnLinear(
+            in_features=1152, out_features=1152, bias=True
+            (org_module): Linear(in_features=1152, out_features=1152, bias=True)
+            (loraA): Linear(in_features=1152, out_features=32, bias=False)
+            (loraB): Linear(in_features=32, out_features=1152, bias=False)
+            (loraA_out): Linear(in_features=1152, out_features=1, bias=False)
+            (loraB_out): Linear(in_features=1, out_features=1152, bias=False)
+            (weight_quantizer): WeightQuantizer(bit=3, scale_method=grid_search_lp, symmetric=False, per_group=channel, round_mode=nearest_ste)
+            (act_quantizer): DynamicActQuantizer(bit=8, scale_method=min_max, symmetric=False, per_group=token, round_mode=nearest_ste)
+            (activation_function): StraightThrough()
+          )
+          (proj_drop): Dropout(p=0.0, inplace=False)
+        )
+        (norm2): LayerNorm((1152,), eps=1e-06, elementwise_affine=False)
+        (attn_temp): Attention(
+          (q): QuantTemporalAttnLinear(
+            in_features=1152, out_features=1152, bias=True
+            (org_module): Linear(in_features=1152, out_features=1152, bias=True)
+            (loraA): Linear(in_features=1152, out_features=32, bias=False)
+            (loraB): Linear(in_features=32, out_features=1152, bias=False)
+            (loraA_out): Linear(in_features=1152, out_features=1, bias=False)
+            (loraB_out): Linear(in_features=1, out_features=1152, bias=False)
+            (weight_quantizer): WeightQuantizer(bit=3, scale_method=grid_search_lp, symmetric=False, per_group=channel, round_mode=nearest_ste)
+            (act_quantizer): DynamicActQuantizer(bit=8, scale_method=min_max, symmetric=False, per_group=token, round_mode=nearest_ste)
+            (activation_function): StraightThrough()
+          )
+          (k): QuantTemporalAttnLinear(
+            in_features=1152, out_features=1152, bias=True
+            (org_module): Linear(in_features=1152, out_features=1152, bias=True)
+            (loraA): Linear(in_features=1152, out_features=32, bias=False)
+            (loraB): Linear(in_features=32, out_features=1152, bias=False)
+            (loraA_out): Linear(in_features=1152, out_features=1, bias=False)
+            (loraB_out): Linear(in_features=1, out_features=1152, bias=False)
+            (weight_quantizer): WeightQuantizer(bit=3, scale_method=grid_search_lp, symmetric=False, per_group=channel, round_mode=nearest_ste)
+            (act_quantizer): DynamicActQuantizer(bit=8, scale_method=min_max, symmetric=False, per_group=token, round_mode=nearest_ste)
+            (activation_function): StraightThrough()
+          )
+          (v): QuantTemporalAttnLinear(
+            in_features=1152, out_features=1152, bias=True
+            (org_module): Linear(in_features=1152, out_features=1152, bias=True)
+            (loraA): Linear(in_features=1152, out_features=32, bias=False)
+            (loraB): Linear(in_features=32, out_features=1152, bias=False)
+            (loraA_out): Linear(in_features=1152, out_features=1, bias=False)
+            (loraB_out): Linear(in_features=1, out_features=1152, bias=False)
+            (weight_quantizer): WeightQuantizer(bit=3, scale_method=grid_search_lp, symmetric=False, per_group=channel, round_mode=nearest_ste)
+            (act_quantizer): DynamicActQuantizer(bit=8, scale_method=min_max, symmetric=False, per_group=token, round_mode=nearest_ste)
+            (activation_function): StraightThrough()
+          )
+          (q_norm): Identity()
+          (k_norm): Identity()
+          (attn_drop): Dropout(p=0.0, inplace=False)
+          (proj): QuantTemporalAttnLinear(
+            in_features=1152, out_features=1152, bias=True
+            (org_module): Linear(in_features=1152, out_features=1152, bias=True)
+            (loraA): Linear(in_features=1152, out_features=32, bias=False)
+            (loraB): Linear(in_features=32, out_features=1152, bias=False)
+            (loraA_out): Linear(in_features=1152, out_features=1, bias=False)
+            (loraB_out): Linear(in_features=1, out_features=1152, bias=False)
+            (weight_quantizer): WeightQuantizer(bit=3, scale_method=grid_search_lp, symmetric=False, per_group=channel, round_mode=nearest_ste)
+            (act_quantizer): DynamicActQuantizer(bit=8, scale_method=min_max, symmetric=False, per_group=token, round_mode=nearest_ste)
+            (activation_function): StraightThrough()
+          )
+          (proj_drop): Dropout(p=0.0, inplace=False)
+        )
+        (mlp): Mlp(
+          (fc1): QuantLayer(
+            in_features=1152, out_features=4608, bias=True
+            (org_module): Linear(in_features=1152, out_features=4608, bias=True)
+            (loraA): Linear(in_features=1152, out_features=32, bias=False)
+            (loraB): Linear(in_features=32, out_features=4608, bias=False)
+            (loraA_out): Linear(in_features=1152, out_features=1, bias=False)
+            (loraB_out): Linear(in_features=1, out_features=4608, bias=False)
+            (weight_quantizer): WeightQuantizer(bit=3, scale_method=grid_search_lp, symmetric=False, per_group=channel, round_mode=nearest_ste)
+            (act_quantizer): DynamicActQuantizer(bit=8, scale_method=min_max, symmetric=False, per_group=token, round_mode=nearest_ste)
+            (activation_function): StraightThrough()
+          )
+          (act): GELU(approximate='tanh')
+          (drop1): Dropout(p=0, inplace=False)
+          (norm): Identity()
+          (fc2): QuantLayer(
+            in_features=4608, out_features=1152, bias=True
+            (org_module): Linear(in_features=4608, out_features=1152, bias=True)
+            (loraA): Linear(in_features=4608, out_features=32, bias=False)
+            (loraB): Linear(in_features=32, out_features=1152, bias=False)
+            (loraA_out): Linear(in_features=4608, out_features=1, bias=False)
+            (loraB_out): Linear(in_features=1, out_features=1152, bias=False)
+            (weight_quantizer): WeightQuantizer(bit=3, scale_method=grid_search_lp, symmetric=False, per_group=channel, round_mode=nearest_ste)
+            (act_quantizer): DynamicActQuantizer(bit=8, scale_method=min_max, symmetric=False, per_group=token, round_mode=nearest_ste)
+            (activation_function): StraightThrough()
+          )
+          (drop2): Dropout(p=0, inplace=False)
+        )
+        (drop_path): Identity()
+      )
+    )
+    (final_layer): T2IFinalLayer(
+      (norm_final): LayerNorm((1152,), eps=1e-06, elementwise_affine=False)
+      (linear): QuantLayer(
+        in_features=1152, out_features=32, bias=True
+        (org_module): Linear(in_features=1152, out_features=32, bias=True)
+        (loraA): Linear(in_features=1152, out_features=32, bias=False)
+        (loraB): Linear(in_features=32, out_features=32, bias=False)
+        (loraA_out): Linear(in_features=1152, out_features=1, bias=False)
+        (loraB_out): Linear(in_features=1, out_features=32, bias=False)
+        (weight_quantizer): WeightQuantizer(bit=3, scale_method=grid_search_lp, symmetric=False, per_group=channel, round_mode=nearest_ste)
+        (act_quantizer): DynamicActQuantizer(bit=8, scale_method=min_max, symmetric=False, per_group=token, round_mode=nearest_ste)
+        (activation_function): StraightThrough()
+      )
+    )
+  )
+)
+12/27/2025 15:49:27 - INFO - __main__ -   Not use gradient checkpointing for transformer blocks
+12/27/2025 15:49:27 - INFO - __main__ -   Sampling data from 100 timesteps for calibration
+12/27/2025 15:49:36 - INFO - qdiff.utils -   Selected 100 steps from 100 sampling steps
+12/27/2025 15:50:00 - INFO - __main__ -   Calibration data shape: torch.Size([2000, 4, 16, 64, 64]) torch.Size([2000]) torch.Size([2000, 1, 120, 4096])
+12/27/2025 15:50:00 - INFO - __main__ -   Set the following layers as FP: ['x_embedder', 't_block', 't_embedder', 'y_embedder', 'final_layer']
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.0.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.0.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.0.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.0.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.0.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.0.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.0.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.0.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.0.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.0.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.0.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.0.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.0.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.1.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.1.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.1.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.1.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.1.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.1.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.1.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.1.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.1.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.1.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.1.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.1.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.1.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.2.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.2.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.2.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.2.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.2.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.2.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.2.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.2.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.2.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.2.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.2.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.2.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.2.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.3.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.3.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.3.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.3.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.3.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.3.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.3.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.3.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.3.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.3.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.3.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.3.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.3.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.4.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.4.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.4.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.4.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.4.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.4.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.4.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.4.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.4.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.4.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.4.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.4.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.4.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.5.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.5.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.5.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.5.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.5.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.5.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.5.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.5.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.5.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.5.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.5.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.5.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.5.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.6.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.6.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.6.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.6.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.6.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.6.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.6.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.6.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.6.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.6.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.6.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.6.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.6.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.7.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.7.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.7.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.7.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.7.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.7.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.7.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.7.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.7.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.7.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.7.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.7.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.7.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.8.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.8.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.8.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.8.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.8.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.8.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.8.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.8.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.8.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.8.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.8.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.8.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.8.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.9.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.9.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.9.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.9.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.9.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.9.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.9.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.9.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.9.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.9.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.9.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.9.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.9.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.10.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.10.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.10.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.10.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.10.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.10.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.10.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.10.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.10.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.10.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.10.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.10.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.10.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.11.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.11.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.11.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.11.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.11.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.11.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.11.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.11.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.11.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.11.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.11.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.11.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.11.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.12.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.12.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.12.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.12.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.12.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.12.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.12.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.12.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.12.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.12.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.12.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.12.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.12.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.13.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.13.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.13.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.13.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.13.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.13.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.13.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.13.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.13.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.13.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.13.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.13.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.13.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.14.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.14.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.14.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.14.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.14.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.14.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.14.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.14.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.14.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.14.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.14.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.14.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.14.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.15.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.15.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.15.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.15.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.15.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.15.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.15.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.15.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.15.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.15.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.15.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.15.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.15.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.16.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.16.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.16.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.16.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.16.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.16.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.16.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.16.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.16.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.16.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.16.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.16.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.16.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.17.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.17.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.17.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.17.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.17.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.17.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.17.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.17.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.17.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.17.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.17.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.17.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.17.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.18.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.18.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.18.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.18.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.18.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.18.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.18.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.18.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.18.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.18.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.18.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.18.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.18.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.19.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.19.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.19.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.19.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.19.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.19.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.19.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.19.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.19.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.19.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.19.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.19.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.19.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.20.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.20.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.20.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.20.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.20.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.20.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.20.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.20.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.20.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.20.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.20.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.20.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.20.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.21.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.21.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.21.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.21.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.21.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.21.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.21.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.21.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.21.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.21.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.21.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.21.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.21.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.22.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.22.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.22.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.22.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.22.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.22.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.22.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.22.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.22.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.22.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.22.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.22.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.22.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.23.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.23.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.23.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.23.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.23.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.23.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.23.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.23.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.23.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.23.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.23.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.23.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.23.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.24.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.24.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.24.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.24.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.24.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.24.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.24.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.24.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.24.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.24.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.24.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.24.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.24.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.25.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.25.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.25.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.25.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.25.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.25.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.25.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.25.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.25.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.25.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.25.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.25.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.25.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.26.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.26.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.26.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.26.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.26.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.26.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.26.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.26.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.26.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.26.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.26.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.26.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.26.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.27.attn.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.27.attn.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.27.attn.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.27.attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.27.cross_attn.q_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.27.cross_attn.kv_linear: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.27.cross_attn.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.27.attn_temp.q: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.27.attn_temp.k: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.27.attn_temp.v: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.27.attn_temp.proj: the w_bit = 3
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.27.mlp.fc1: the w_bit = 8
+12/27/2025 15:50:00 - INFO - qdiff.models.quant_model -   model.blocks.27.mlp.fc2: the w_bit = 8
+12/27/2025 15:50:00 - INFO - __main__ -   begin to calculate the statistic of activation for smooth quant!
+12/27/2025 16:05:21 - INFO - qdiff.models.quant_model -   model.t_embedder.mlp.0: smooth_quant=False | smooth_quant_running_stat=False
+12/27/2025 16:05:21 - INFO - qdiff.models.quant_model -   model.t_embedder.mlp.2: smooth_quant=False | smooth_quant_running_stat=False
+12/27/2025 16:05:21 - INFO - qdiff.models.quant_model -   model.t_block.1: smooth_quant=False | smooth_quant_running_stat=False
+12/27/2025 16:05:21 - INFO - qdiff.models.quant_model -   model.y_embedder.y_proj.fc1: smooth_quant=False | smooth_quant_running_stat=False
+12/27/2025 16:05:21 - INFO - qdiff.models.quant_model -   model.y_embedder.y_proj.fc2: smooth_quant=False | smooth_quant_running_stat=False
+12/27/2025 16:05:21 - INFO - qdiff.models.quant_model -   model.final_layer.linear: smooth_quant=False | smooth_quant_running_stat=False
+12/27/2025 16:09:35 - INFO - __main__ -   weight initialization done!
+12/27/2025 16:09:35 - INFO - __main__ -   Running stat for activation quantization
+12/27/2025 16:09:35 - INFO - __main__ -   Adopting dynamic quant params, skip calculating fixed quant params
+12/27/2025 16:09:35 - INFO - __main__ -   activation initialization done!
+12/27/2025 16:09:35 - INFO - qdiff.models.quant_model -   skip module t_embedder.mlp.0.weight_quantizer optim
+12/27/2025 16:09:35 - INFO - qdiff.models.quant_model -   skip module t_embedder.mlp.2.weight_quantizer optim
+12/27/2025 16:09:35 - INFO - qdiff.models.quant_model -   skip module t_embedder.mlp.0.weight_quantizer optim
+12/27/2025 16:09:35 - INFO - qdiff.models.quant_model -   skip module t_embedder.mlp.2.weight_quantizer optim
+12/27/2025 16:09:35 - INFO - qdiff.models.quant_model -   skip module t_embedder.mlp.0.weight_quantizer optim
+12/27/2025 16:09:35 - INFO - qdiff.models.quant_model -   skip module t_embedder.mlp.2.weight_quantizer optim
+12/27/2025 16:09:35 - INFO - qdiff.models.quant_model -   skip module t_embedder.mlp.0.weight_quantizer optim
+12/27/2025 16:09:35 - INFO - qdiff.models.quant_model -   skip module t_embedder.mlp.2.weight_quantizer optim
+12/27/2025 16:09:35 - INFO - qdiff.models.quant_model -   skip module t_block.1.weight_quantizer optim
+12/27/2025 16:09:35 - INFO - qdiff.models.quant_model -   skip module t_block.1.weight_quantizer optim
+12/27/2025 16:09:35 - INFO - qdiff.models.quant_model -   skip module y_embedder.y_proj.fc1.weight_quantizer optim
+12/27/2025 16:09:35 - INFO - qdiff.models.quant_model -   skip module y_embedder.y_proj.fc2.weight_quantizer optim
+12/27/2025 16:09:35 - INFO - qdiff.models.quant_model -   skip module y_embedder.y_proj.fc1.weight_quantizer optim
+12/27/2025 16:09:35 - INFO - qdiff.models.quant_model -   skip module y_embedder.y_proj.fc2.weight_quantizer optim
+12/27/2025 16:09:35 - INFO - qdiff.models.quant_model -   skip module y_embedder.y_proj.fc1.weight_quantizer optim
+12/27/2025 16:09:35 - INFO - qdiff.models.quant_model -   skip module y_embedder.y_proj.fc2.weight_quantizer optim
+12/27/2025 16:09:35 - INFO - qdiff.models.quant_model -   skip module y_embedder.y_proj.fc1.weight_quantizer optim
+12/27/2025 16:09:35 - INFO - qdiff.models.quant_model -   skip module y_embedder.y_proj.fc2.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module final_layer.linear.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module final_layer.linear.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module t_embedder.mlp.0.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module t_embedder.mlp.2.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module t_embedder.mlp.0.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module t_embedder.mlp.2.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module t_embedder.mlp.0.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module t_embedder.mlp.2.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module t_embedder.mlp.0.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module t_embedder.mlp.2.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module t_block.1.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module t_block.1.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module y_embedder.y_proj.fc1.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module y_embedder.y_proj.fc2.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module y_embedder.y_proj.fc1.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module y_embedder.y_proj.fc2.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module y_embedder.y_proj.fc1.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module y_embedder.y_proj.fc2.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module y_embedder.y_proj.fc1.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module y_embedder.y_proj.fc2.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module final_layer.linear.weight_quantizer optim
+12/27/2025 16:09:36 - INFO - qdiff.models.quant_model -   skip module final_layer.linear.weight_quantizer optim
+12/27/2025 16:53:10 - INFO - qdiff.utils -   in 0 shape: torch.Size([2000, 4, 16, 64, 64])
+12/27/2025 16:53:10 - INFO - qdiff.utils -   in 1 shape: torch.Size([2000])
+12/27/2025 16:53:10 - INFO - qdiff.utils -   in 2 shape: torch.Size([2000, 1, 120, 4096])
+12/27/2025 16:53:10 - INFO - qdiff.utils -   out shape: torch.Size([2000, 8, 16, 64, 64])
+12/27/2025 17:09:09 - INFO - qdiff.utils -   Total loss:	0.019757 (rec:0.019757, round:-1.0)	b=9.94	count=100
+12/27/2025 17:25:11 - INFO - qdiff.utils -   Total loss:	0.010207 (rec:0.010207, round:-1.0)	b=9.88	count=200

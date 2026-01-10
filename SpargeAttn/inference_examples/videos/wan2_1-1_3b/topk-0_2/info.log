@@ -1,0 +1,9 @@
+(spargeattn) root@9bdc87d59f17:/workspace/EfficientAttention/SpargeAttn# bash inference.sh
+Warning: Sage2++ NOT enabled
+Loading pipeline components...:  40%|████████████████▍                        | 2/5 [00:02<00:04,  1.52s/it]`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards: 100%|██████████████████████████████████████████████| 5/5 [00:43<00:00,  8.70s/it]
+Loading checkpoint shards: 100%|██████████████████████████████████████████████| 2/2 [00:20<00:00, 10.37s/it]
+Loading pipeline components...: 100%|█████████████████████████████████████████| 5/5 [01:07<00:00, 13.56s/it]
+100%|███████████████████████████████████████████████████████████████████████| 50/50 [03:03<00:00,  3.68s/it]
+
+40:43

@@ -1,0 +1,6 @@
+colossalai==0.3.5
+gdown
+mmengine
+pre-commit==4.4.0
+av
+wandb

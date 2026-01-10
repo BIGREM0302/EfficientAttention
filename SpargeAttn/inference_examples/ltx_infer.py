@@ -76,7 +76,8 @@ def main():
         negative_prompt = "worst quality, inconsistent motion, blurry, jittery, distorted"
         expected_height, expected_width = 480, 832
         downscale_factor = 2 / 3
-        num_frames = 96
+        #num_frames = 96
+        num_frames = 48
 
         # Part 1. Generate video at smaller resolution
         downscaled_height, downscaled_width = int(expected_height * downscale_factor), int(expected_width * downscale_factor)

@@ -1,0 +1,7 @@
+LICENSE
+README.md
+setup.py
+qvdit.egg-info/PKG-INFO
+qvdit.egg-info/SOURCES.txt
+qvdit.egg-info/dependency_links.txt
+qvdit.egg-info/top_level.txt
